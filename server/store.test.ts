@@ -5,6 +5,7 @@ import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { createServer } from 'node:http';
 import { createApp } from './index.js';
+import { createStore } from './cloudStore.js';
 import vercelCatchAllHandler from '../api/[...path].js';
 import vercelIndexHandler from '../api/index.js';
 import { AlreadyNamedError, CatStore, ValidationError } from './store.js';
@@ -24,6 +25,30 @@ describe('CatStore permanent naming and garden persistence', () => {
 
   after(async () => {
     await fs.rm(tempDir, { recursive: true, force: true });
+  });
+
+  it('requires persistent storage in Vercel instead of falling back to ephemeral disk', () => {
+    const envKeys = [
+      'VERCEL',
+      'BLOB_READ_WRITE_TOKEN',
+      'KV_REST_API_URL',
+      'KV_REST_API_TOKEN',
+      'UPSTASH_REDIS_REST_URL',
+      'UPSTASH_REDIS_REST_TOKEN',
+    ] as const;
+    const originalEnv = new Map(envKeys.map((key) => [key, process.env[key]]));
+
+    try {
+      for (const key of envKeys) delete process.env[key];
+      process.env.VERCEL = '1';
+
+      assert.throws(() => createStore(tempDir), /Vercel deployments require persistent storage/);
+    } finally {
+      for (const [key, value] of originalEnv) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    }
   });
 
   it('creates an unnamed cat cutout and clamps coordinates out of the pond', async () => {

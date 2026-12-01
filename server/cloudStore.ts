@@ -140,5 +140,11 @@ export function createStore(dataDir: string): { store: ICatStore; mode: 'cloud' 
     return { store: new CloudCatStore(redis), mode: 'cloud' };
   }
 
+  if (process.env.VERCEL) {
+    throw new Error(
+      'Vercel deployments require persistent storage. Configure BLOB_READ_WRITE_TOKEN and KV_REST_API_URL/KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL/UPSTASH_REDIS_REST_TOKEN).'
+    );
+  }
+
   return { store: new CatStore(dataDir), mode: 'disk' };
 }
