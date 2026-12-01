@@ -1,0 +1,43 @@
+{
+  "name": "cat_world_2",
+  "version": "1.0.0",
+  "description": "Whisker Meadow — Scrollable Street Cat Garden with live camera capture, cutout studio, animated roaming cats, and permanent naming",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,green \"tsx watch server/index.ts\" \"vite\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx server/index.ts",
+    "test": "tsx --test server/store.test.ts src/utils/gardenObstacles.test.ts"
+  },
+  "keywords": [
+    "garden",
+    "cats",
+    "camera",
+    "cutout",
+    "fullstack"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@imgly/background-removal": "^1.7.0",
+    "@upstash/redis": "^1.41.1",
+    "@vercel/blob": "^2.9.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "lucide-react": "^1.80.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}
